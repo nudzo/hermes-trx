@@ -1,5 +1,5 @@
 ARG HERMES_VERSION=latest
-ARG UV_VERSION=0.13.8
+ARG UV_VERSION=0.14.0
 
 # uv source stage: BuildKit does not expand ARGs in COPY --from, so the
 # pinned image is pulled as an explicit stage (ARG in global scope).
@@ -8,7 +8,7 @@ FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 FROM nousresearch/hermes-agent:${HERMES_VERSION}
 
 ARG TARGETARCH
-ARG GH_VERSION=v2.104.0
+ARG GH_VERSION=v2.108.0
 ARG OBSCURA_VERSION
 
 USER root
@@ -59,9 +59,9 @@ RUN apt-get update \
     && npm install -g @ast-grep/cli \
     && uv pip install --python /opt/hermes/.venv/bin/python \
         pyright \
-        "git+https://github.com/derivexyz/derive-py.git@4d36e888fe4a7e7bd37c0ca85523e83eb1da1e06" \
-        TA-Lib==0.8.3 \
-        pyhood==0.12.3 \
+        "git+https://github.com/derivexyz/derive-py.git@eee196319aadb37aacc5d9f01206a8dd0469da79" \
+        TA-Lib==0.8.4 \
+        pyhood==0.26.0 \
     && rm -rf /var/lib/apt/lists/*
 
 # USER hermes # base image starting under `root` user
