@@ -59,7 +59,7 @@ RUN apt-get update \
     && npm install -g @ast-grep/cli \
     && uv pip install --python /opt/hermes/.venv/bin/python \
         pyright \
-        "git+https://github.com/derivexyz/derive-py.git@eee196319aadb37aacc5d9f01206a8dd0469da79" \
+        "git+https://github.com/derivexyz/derive-py.git@63ce31ea7f016e96a532bd669ead2acce5025f99" \
         TA-Lib==0.8.4 \
         pyhood==0.26.0 \
     && rm -rf /var/lib/apt/lists/*
